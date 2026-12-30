@@ -92,7 +92,7 @@ const Reader=(()=>{
   let tip,tipOf;const untip=()=>{tip?.remove();tipOf?.removeAttribute('aria-describedby');tipOf=null};
   function showTip(b,note){if(tipOf===b)return;untip();tipOf=b;tip=mk('div',{class:'tip',id:'tip',role:'tooltip'},note);b.closest('#reader').append(tip);b.setAttribute('aria-describedby','tip');
     const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,W=document.documentElement.clientWidth;tip.style.left=Math.max(10,Math.min(W-w-10,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-8>stuck()+4?r.top-h-8:r.bottom+8)+'px'}
-  function noted(t){for(const[w,note]of V.notes||[]){const i=t.indexOf(w);if(i<0)continue;const b=mk('button',{class:'term',type:'button'},w);
+  function noted(t){for(const[w,note]of V.notes||[]){const i=t.toLowerCase().indexOf(w.toLowerCase());if(i<0)continue;const b=mk('button',{class:'term',type:'button'},t.slice(i,i+w.length));
       b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&showTip(b,note));b.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&document.activeElement!==b&&untip());b.addEventListener('focus',()=>b.matches(':focus-visible')&&showTip(b,note));b.addEventListener('blur',untip);b.addEventListener('click',()=>showTip(b,note));
       return[...noted(t.slice(0,i)),b,...noted(t.slice(i+w.length))]}return[t]}
   addEventListener('pointerdown',e=>{if(tipOf&&!tipOf.contains(e.target))untip()});addEventListener('keydown',e=>{if(e.key==='Escape')untip()});addEventListener('scroll',untip,{passive:true,capture:true});
