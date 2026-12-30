@@ -15,9 +15,13 @@
     V.load=id=>got[id]??=one(id).catch(e=>{delete got[id];throw e});
     keep(word);$('#lock').remove();$('#reader').hidden=false;Reader.render($('#reader'),V)}
   const say=t=>{$('#said').textContent=t},form=$('#lock'),box=$('#word'),go=$('#lock button');
-  async function attempt(word,quiet){if(!word)return;form.classList.add('busy');go.disabled=true;say(quiet?'':'Opening…');
-    try{await unlock(word)}catch(e){form.classList.remove('busy');go.disabled=false;if(e.message==='word'){keep('');say(quiet?'':"That password didn't work. Please try again.");box.select()}else say("The letter couldn't load. Check your connection and try again.")}}
+  let trying=false;
+  async function attempt(word,quiet){if(!word||trying)return false;trying=true;form.classList.add('busy');form.classList.toggle('auto',!!quiet);go.disabled=true;say('Opening…');
+    try{await unlock(word);return true}catch(e){form.classList.remove('busy','auto');go.disabled=false;if(e.message==='word'){keep('');say(quiet?'':"That password didn't work. Please try again.");box.select()}else say("The letter couldn't load. Check your connection and try again.");return false}finally{trying=false}}
   form.addEventListener('submit',e=>{e.preventDefault();attempt(clean(box.value))});
-  let hash='';try{hash=decodeURIComponent(location.hash.slice(1))}catch{}
-  const start=clean(hash)||kept();if(start)attempt(start,true);else form.classList.remove('busy');
+  // the password in the link; stray punctuation picked up when the link was copied or mailed is ignored
+  const linked=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}return clean(h).replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'')};
+  async function start(){const a=linked(),b=kept();if(a&&await attempt(a,true))return;if(b&&b!==a&&await attempt(b,true))return;form.classList.remove('busy','auto')}
+  addEventListener('hashchange',()=>{if($('#lock'))attempt(linked(),true)}); // the full link pasted while the password page is already open
+  start();
 })();

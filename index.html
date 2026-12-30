@@ -6,6 +6,6 @@
 #lock{min-height:100dvh;box-sizing:border-box;padding:24px;display:grid;align-content:center;justify-items:center;gap:16px;background:#1f4e79;color:#fff;font:17px/1.45 Body,sans-serif;text-align:center}
 #lock h1{font:400 clamp(38px,9vw,72px)/1.05 Display,serif;margin:0 0 6px}#lock div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 #lock input,#lock button{font:inherit;box-sizing:border-box;min-height:48px;border-radius:8px;border:2px solid #fff;padding:8px 16px}#lock input{width:230px;background:#fff;color:#16201e}#lock button{background:none;color:#fff;font-weight:700;cursor:pointer}#lock button:disabled{opacity:.6}
-#lock :focus-visible{outline:3px solid #f0a500;outline-offset:2px}#said{min-height:1.5em;margin:0}.busy label{visibility:hidden}</style></head>
-<body><form id="lock" class="busy"><h1>Christmas letter 2026</h1><label for="word">Enter the password to open the letter</label><div><input id="word" name="password" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Open</button></div><p id="said" role="status"></p></form>
+#lock :focus-visible{outline:3px solid #f0a500;outline-offset:2px}#said{min-height:1.5em;margin:0}.busy label{visibility:hidden}.auto label,.auto div{display:none!important}</style></head>
+<body><form id="lock" class="busy auto"><h1>Christmas letter 2026</h1><label for="word">Enter the password to open the letter</label><div><input id="word" name="password" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Open</button></div><p id="said" role="status">Opening…</p></form>
 <main id="reader" hidden></main><script src="reader.js"></script><script src="site.js"></script></body></html>
